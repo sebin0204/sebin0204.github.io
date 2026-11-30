@@ -195,6 +195,17 @@
         drawStar(px(s), py(s), s.r * (isHover ? 1.35 : 1), alpha, s.tint, isHover || s.post.category === active);
       }
 
+      // 글이 아직 없을 때
+      if (!stars.length) {
+        ctx.fillStyle = "rgba(200,210,235,0.55)";
+        ctx.font = "500 14px Pretendard, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("아직 뜬 별이 없어요", W / 2, H / 2 - 4);
+        ctx.fillStyle = "rgba(160,170,200,0.4)";
+        ctx.font = "12px Pretendard, sans-serif";
+        ctx.fillText("글을 하나 쓸 때마다 별이 하나씩 떠요", W / 2, H / 2 + 18);
+      }
+
       // 별똥별
       if (!reduce && time - lastAutoMeteor > 9 + Math.random() * 6) {
         lastAutoMeteor = time;

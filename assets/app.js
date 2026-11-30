@@ -39,7 +39,9 @@
       el("div", { class: "links" },
         (p.links || []).map((l) => el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.label)))
     );
-    document.title = (p.siteTitle || "기록의 밤하늘") + " · " + p.name;
+    const site = p.siteTitle || "이모저모 밤하늘";
+    document.title = site + " · " + p.name;
+    $("sky-title").textContent = site;
     $("footer").textContent = `© ${new Date().getFullYear()} ${p.name}`;
   }
 
@@ -104,7 +106,10 @@
       $("posts-title").textContent = active ? active : "최근 글";
       const list = $("post-list");
       list.innerHTML = "";
-      if (!visible.length) list.append(el("li", { class: "empty" }, "아직 이 주제의 글이 없어요."));
+      if (!visible.length) {
+        list.append(el("li", { class: "empty" },
+          posts.length ? "아직 이 주제의 글이 없어요." : "아직 쓴 글이 없어요. 첫 글을 쓰면 밤하늘에 첫 번째 별이 떠요."));
+      }
       visible.forEach((p) => {
         list.append(el("li", null,
           el("a", { class: "post", href: p.url, target: "_blank", rel: "noopener" },

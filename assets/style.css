@@ -175,7 +175,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* ---------- 타임라인 ---------- */
 .tl-block + .tl-block { margin-top: 40px; }
-.tl-year { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 10px 0; }
+.tl-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 10px 0; }
 .tl-year + .tl-year { border-top: 1px dashed var(--line); }
 .tl-year .year { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
 .tl-year li { font-size: 14px; }
@@ -189,6 +189,9 @@ h1, h2, h3, p { margin: 0; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 36px 0; }
   .sky-frame { aspect-ratio: 4 / 5; }
   .sky-foot { flex-direction: column; }
+  .side > .label:only-child { margin-bottom: 0; }
+  .tl-year { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .tl-year .year { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
