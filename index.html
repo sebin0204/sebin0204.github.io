@@ -10,6 +10,16 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="홈으로">Sebin<span>.</span></a>
+      <nav class="nav" id="nav" aria-label="주 메뉴">
+        <a href="#home" data-nav="home">홈</a>
+        <a href="#posts" data-nav="posts">글</a>
+      </nav>
+    </div>
+  </header>
+
   <main class="page">
 
     <!-- 1. 프로필 + 밤하늘 -->
@@ -51,8 +61,6 @@
 
     <!-- 3. 경험 타임라인 -->
     <section class="row" id="timeline"></section>
-
-    <footer class="footer muted small" id="footer"></footer>
   </main>
 
   <script src="assets/sky.js"></script>

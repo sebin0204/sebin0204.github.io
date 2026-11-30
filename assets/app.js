@@ -42,7 +42,6 @@
     const site = p.siteTitle || "이모저모 밤하늘";
     document.title = site + " · " + p.name;
     $("sky-title").textContent = site;
-    $("footer").textContent = `© ${new Date().getFullYear()} ${p.name}`;
   }
 
   function renderTimeline(blocks) {
@@ -59,18 +58,50 @@
               typeof it === "string"
                 ? el("li", null, it)
                 : el("li", null, it.text, it.note ? el("span", { class: "note" }, it.note) : null))))));
-      if (i === 0) sec.append(side, body);
+      const id = b.id || "timeline-" + i;
+      if (i === 0) { sec.id = id; sec.append(side, body); }
       else {
-        const next = el("section", { class: "row" }, side, body);
+        const next = el("section", { class: "row", id }, side, body);
         last.after(next);
         last = next;
       }
+      // "nav" 값이 있는 묶음은 상단 메뉴에 추가
+      if (b.nav) $("nav").append(el("a", { href: "#" + id, "data-nav": id }, b.nav));
     });
+  }
+
+  // 지금 보고 있는 섹션의 메뉴에 밑줄 표시
+  function setupNav() {
+    const links = [...document.querySelectorAll("#nav a")];
+    const sections = links.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
+    const mark = (id) => links.forEach((a) =>
+      a.dataset.nav === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    // 메뉴를 누르면 그 메뉴를 표시 (페이지 끝 섹션이 짧아도 누른 메뉴가 유지되도록)
+    let lockUntil = 0;
+    links.forEach((a) => a.addEventListener("click", () => {
+      mark(a.dataset.nav);
+      lockUntil = Date.now() + 1000;
+    }));
+    function update() {
+      if (Date.now() < lockUntil) return;
+      const y = window.scrollY + 120;
+      let cur = sections[0];
+      for (const s of sections) if (s.offsetTop <= y) cur = s;
+      // 페이지 끝까지 내렸으면 마지막 메뉴
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        cur = sections[sections.length - 1];
+      }
+      if (cur) mark(cur.id);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   function main(profile, posts) {
     renderProfile(profile);
     renderTimeline(profile.timeline);
+    setupNav();
 
     posts.sort((a, b) => String(b.date).localeCompare(String(a.date)));
 

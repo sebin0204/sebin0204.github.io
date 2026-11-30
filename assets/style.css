@@ -34,8 +34,52 @@ h1, h2, h3, p { margin: 0; }
 .page {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 72px 24px 48px;
+  padding: 56px 24px 48px;
 }
+
+/* ---------- 상단 메뉴 ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 13, 18, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 24px; height: 100%; }
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color .2s;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
+.nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: var(--text);
+}
+
+section[id] { scroll-margin-top: 72px; }
 
 /* ---------- 레이아웃: 왼쪽 라벨 / 오른쪽 본문 ---------- */
 .row {
@@ -177,15 +221,20 @@ h1, h2, h3, p { margin: 0; }
 .tl-block + .tl-block { margin-top: 40px; }
 .tl-year { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 10px 0; }
 .tl-year + .tl-year { border-top: 1px dashed var(--line); }
-.tl-year .year { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+.tl-year .year { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tl-year li { font-size: 14px; }
 .tl-year li .note { color: var(--accent); font-size: 12px; margin-left: 6px; }
 
-.footer { padding-top: 32px; text-align: center; }
+.row:last-child { padding-bottom: 24px; }
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 760px) {
-  .page { padding: 40px 16px 32px; }
+  .page { padding: 32px 16px 32px; }
+  .header-inner { padding: 0 16px; height: 54px; }
+  .brand { font-size: 19px; }
+  .nav { gap: 14px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 14px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 36px 0; }
   .sky-frame { aspect-ratio: 4 / 5; }
   .sky-foot { flex-direction: column; }

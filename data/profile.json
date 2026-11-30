@@ -17,6 +17,8 @@
   "timeline": [
     {
       "title": "경력",
+      "id": "career",
+      "nav": "경력",
       "years": [
         { "year": "2026.09 ~", "items": ["GDG on Campus SWU · Server Team Member (Core)"] },
         { "year": "2025.09 ~ 2026.05", "items": [{ "text": "GDG on Campus SWU · Server Member", "note": "수료" }] }
@@ -24,6 +26,8 @@
     },
     {
       "title": "참여 프로젝트",
+      "id": "projects",
+      "nav": "프로젝트",
       "years": [
         { "year": "2026.11", "items": ["잭커톤(Jackaton) AI 활용 바이브톤"] },
         { "year": "2026.04 ~ 05", "items": ["GDG on Campus SWU · ImpactUp"] },
@@ -32,12 +36,15 @@
     },
     {
       "title": "수상",
+      "id": "awards",
+      "nav": "수상·자격증",
       "years": [
         { "year": "2026.08", "items": [{ "text": "바롬종합설계프로젝트", "note": "우수프로젝트상" }] }
       ]
     },
     {
       "title": "자격증",
+      "id": "certs",
       "years": [
         { "year": "2026.09", "items": ["SQL 개발자 (SQLD)"] }
       ]
