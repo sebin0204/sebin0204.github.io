@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기록의 밤하늘</title>
+  <meta name="description" content="글 한 편이 별 하나가 되는 개인 블로그">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ffe9a8' d='M16 2l3.6 10.4L30 16l-10.4 3.6L16 30l-3.6-10.4L2 16l10.4-3.6z'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- 1. 프로필 + 밤하늘 -->
+    <section class="row" id="home">
+      <aside class="side">
+        <div class="profile" id="profile"></div>
+      </aside>
+      <div class="main">
+        <div class="sky-head">
+          <h2 class="sky-title">기록의 밤하늘</h2>
+          <span class="muted" id="star-count"></span>
+        </div>
+        <div class="sky-frame">
+          <canvas id="sky" tabindex="0" aria-label="글 하나가 별 하나인 밤하늘. 별을 누르면 해당 글이 열립니다."></canvas>
+          <div class="sky-tip" id="sky-tip" hidden></div>
+        </div>
+        <div class="sky-foot">
+          <div class="muted small">
+            <p>글 한 편에 별 하나. 같은 주제의 글은 별자리로 이어져요.</p>
+            <p>조회수가 많은 글일수록 별이 조금 더 밝고 커져요. 별을 누르면 글로 이동합니다.</p>
+          </div>
+          <button class="btn" id="shoot" type="button">✦ 별똥별 보내기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 목차 + 글 목록 -->
+    <section class="row" id="posts">
+      <aside class="side">
+        <h2 class="label">주제별 목차</h2>
+        <ul class="cats" id="cats"></ul>
+      </aside>
+      <div class="main">
+        <h2 class="label" id="posts-title">최근 글</h2>
+        <ul class="posts" id="post-list"></ul>
+        <button class="btn btn-ghost" id="more" type="button" hidden>글 더 보기</button>
+      </div>
+    </section>
+
+    <!-- 3. 경험 타임라인 -->
+    <section class="row" id="timeline"></section>
+
+    <footer class="footer muted small" id="footer"></footer>
+  </main>
+
+  <script src="assets/sky.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

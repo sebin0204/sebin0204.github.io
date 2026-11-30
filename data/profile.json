@@ -1,0 +1,31 @@
+{
+  "siteTitle": "기록의 밤하늘",
+  "name": "이름",
+  "handle": "sebin0204",
+  "tagline": "한 줄 소개를 적어 주세요. 예) 앱을 만들며 배운 것들을 기록합니다.",
+  "info": [
+    { "label": "학교", "value": "OO대학교 OO학과" },
+    { "label": "관심 분야", "value": "Android · 웹" },
+    { "label": "동아리", "value": "동아리 이름" }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/sebin0204" },
+    { "label": "Blog", "url": "https://example.tistory.com" }
+  ],
+  "categories": ["개발", "알고리즘", "프로젝트", "회고"],
+  "timeline": [
+    {
+      "title": "경험",
+      "years": [
+        { "year": "2025", "items": ["OO대학교 입학", "OO 동아리 가입"] },
+        { "year": "2026", "items": ["GrowMe 안드로이드 앱 개발", { "text": "OO 해커톤", "note": "우수상" }] }
+      ]
+    },
+    {
+      "title": "수상 · 자격증",
+      "years": [
+        { "year": "2026", "items": [{ "text": "OO 공모전", "note": "장려상" }, "정보처리기능사"] }
+      ]
+    }
+  ]
+}

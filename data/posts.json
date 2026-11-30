@@ -1,0 +1,83 @@
+[
+  {
+    "title": "예시) 안드로이드 Room으로 작물 데이터 저장하기",
+    "category": "개발",
+    "date": "2026-11-28",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/1",
+    "views": 320,
+    "summary": "이 파일(data/posts.json)의 예시 글이에요. 실제 글 제목, 날짜, 링크, 요약으로 바꿔 주세요."
+  },
+  {
+    "title": "예시) RecyclerView 검색 기능과 결과 건수 표시",
+    "category": "개발",
+    "date": "2026-11-20",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/2",
+    "views": 140,
+    "summary": "검색어 입력 시 목록을 거르고 조회 건수를 함께 보여주는 방법을 정리했습니다."
+  },
+  {
+    "title": "예시) Dialog로 입력 검사하기",
+    "category": "개발",
+    "date": "2026-11-10",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/3",
+    "views": 60,
+    "summary": "등록 화면에서 빈 값을 막고 AlertDialog로 안내하는 흐름."
+  },
+  {
+    "title": "예시) 백준 BFS 문제 풀이 모음",
+    "category": "알고리즘",
+    "date": "2026-10-30",
+    "source": "Velog",
+    "url": "https://example.com/4",
+    "views": 900,
+    "summary": "BFS의 기본 틀과 자주 실수하는 부분을 정리했어요."
+  },
+  {
+    "title": "예시) 이분 탐색 정리",
+    "category": "알고리즘",
+    "date": "2026-10-12",
+    "source": "Velog",
+    "url": "https://example.com/5",
+    "views": 210,
+    "summary": "lower bound, upper bound를 헷갈리지 않는 법."
+  },
+  {
+    "title": "예시) DP 입문",
+    "category": "알고리즘",
+    "date": "2026-09-21",
+    "source": "Velog",
+    "url": "https://example.com/6",
+    "views": 75,
+    "summary": "점화식을 세우는 연습."
+  },
+  {
+    "title": "예시) GrowMe 프로젝트 소개",
+    "category": "프로젝트",
+    "date": "2026-11-30",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/7",
+    "views": 50,
+    "summary": "작물을 등록하고 설비를 제어하는 안드로이드 앱을 만들었어요."
+  },
+  {
+    "title": "예시) 팀 프로젝트 기획 과정",
+    "category": "프로젝트",
+    "date": "2026-09-05",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/8",
+    "views": 30,
+    "summary": "아이디어부터 화면 설계까지."
+  },
+  {
+    "title": "예시) 2026년 2학기 회고",
+    "category": "회고",
+    "date": "2026-08-31",
+    "source": "Tistory",
+    "url": "https://example.tistory.com/9",
+    "views": 110,
+    "summary": "한 학기 동안 배운 것과 아쉬웠던 것."
+  }
+]
