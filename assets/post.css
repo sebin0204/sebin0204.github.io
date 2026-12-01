@@ -1,0 +1,121 @@
+/* 블로그 안에서 읽는 글 페이지 (티스토리 본문을 다크모드로) */
+
+.article-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.back {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  transition: color .2s;
+}
+.back:hover { color: var(--text); }
+
+.article-head { padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+.article-head .meta { font-size: 13px; color: var(--muted); }
+.article-head h1 {
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+
+/* ---------- 본문 ---------- */
+.article {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #d6d9e2;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.article > * + * { margin-top: 0.9em; }
+.article p { margin: 0; min-height: 1em; }
+.article p + p { margin-top: 0.35em; }
+
+.article h1, .article h2, .article h3, .article h4 {
+  color: var(--text);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 2em 0 0.6em;
+}
+.article h2 { font-size: 24px; }
+.article h3 { font-size: 21px; }
+.article h4 { font-size: 18px; }
+
+.article a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.article strong, .article b { color: var(--text); }
+
+.article blockquote {
+  margin: 1.4em 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  color: var(--text);
+}
+
+.article ul, .article ol { padding-left: 1.4em; }
+.article li + li { margin-top: 0.25em; }
+.article ul { list-style: disc; }
+.article ol { list-style: decimal; }
+
+.article hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
+
+.article img, .article video, .article iframe {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.article iframe { aspect-ratio: 16 / 9; width: 100%; border: 0; }
+.article figure { margin: 1.4em 0; text-align: center; }
+.article figure img { display: inline-block; }
+.article figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+.article code {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.article pre {
+  background: #0f1219;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  line-height: 1.6;
+}
+.article pre code { background: none; border: 0; padding: 0; font-size: 13.5px; }
+
+.article table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+.article th, .article td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+.article th { background: var(--surface); color: var(--text); }
+
+/* 티스토리 전용 요소 정리 */
+.article .another_category,
+.article .container_postbtn,
+.article [data-tistory-react-app] { display: none !important; }
+
+.article-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.article-foot .btn { display: inline-block; }
+
+@media (max-width: 760px) {
+  .article-page { padding: 28px 16px 64px; }
+  .article-head h1 { font-size: 24px; }
+  .article { font-size: 15.5px; }
+}

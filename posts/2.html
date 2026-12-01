@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>GitHub 브랜치와 PR은 어떻게 쓰는걸까? · 이모저모 밤하늘</title>
+  <meta name="description" content="프로젝트를 할 때마다 사용하는 GitHub. 그러나 브랜치와 PR과 관련한 지식이 부족하다고 늘 느꼈다.. 그러하여 공부를 시작 핵심 개념 한마디로 브랜치는 내 작업공간, PR은 내 작업을 main에 합쳐달라고 하는 요청 main 브랜치 : 팀 공용 원본 문서 / 항상 실행 가능한 완성…">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23ffe9a8' d='M16 2l3.6 10.4L30 16l-10.4 3.6L16 30l-3.6-10.4L2 16l10.4-3.6z'/></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/style.css?v=20261201">
+  <link rel="stylesheet" href="../assets/post.css?v=20261201">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a class="brand" href="../#home" aria-label="홈으로">Sebin<span>.</span></a>
+      <nav class="nav" aria-label="주 메뉴">
+        <a href="../#home">홈</a>
+        <a href="../#posts" aria-current="page">글</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article-page">
+    <a class="back" href="../#posts">← 글 목록</a>
+    <header class="article-head">
+      <div class="meta">개발 · 2026. 12. 01.</div>
+      <h1>GitHub 브랜치와 PR은 어떻게 쓰는걸까?</h1>
+    </header>
+    <article class="article">
+<p data-ke-size="size16">프로젝트를 할 때마다 사용하는 GitHub. 그러나 브랜치와 PR과 관련한 지식이 부족하다고 늘 느꼈다..</p>
+<p data-ke-size="size16">그러하여 공부를 시작</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20">핵심 개념</h4>
+<blockquote data-ke-style="style2">한마디로 브랜치는 내 작업공간, PR은 내 작업을 main에 합쳐달라고 하는 요청</blockquote>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">main 브랜치 : 팀 공용 원본 문서 / 항상 실행 가능한 완성코드가 있는 기본 브랜치</p>
+<p data-ke-size="size16">로컬(Local) : 내 컴퓨터에 있는 저장소</p>
+<p data-ke-size="size16">원격(Remote, origin) : 깃허브에 있는 저장소</p>
+<p data-ke-size="size16">PR(Pull Request) : 내 브랜치를 main에 합쳐달라는 요청</p>
+<p data-ke-size="size16">리뷰(Review) : PR의 변경 코드를 동료가 검토하는 것</p>
+<p data-ke-size="size16">Merge : 브랜치의 변경을 main에 합치는 것</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">브랜치를 쓰는 이유</p>
+<p data-ke-size="size16">- main에서 바로 작업하면 미완성된 코드가 다른 사람의 작업을 깨뜨릴 수 있음</p>
+<p data-ke-size="size16">브랜치에서 작업하면 코드가 완성될 때까지 main이 안전하게 유지됨</p>
+<p data-ke-size="size16">PR을 거치면 합치기 전 한 번 더 확인할 기회가 생김</p>
+<p><figure class="imageblock alignLeft" data-ke-mobileStyle="widthOrigin" data-origin-width="643" data-origin-height="202"><span data-url="https://blog.kakaocdn.net/dn/Dbcr2/dJMcacyKn7S/5Xf3uGDcm3qyqsqApVfII0/img.png" data-phocus="https://blog.kakaocdn.net/dn/Dbcr2/dJMcacyKn7S/5Xf3uGDcm3qyqsqApVfII0/img.png"><img src="https://blog.kakaocdn.net/dn/Dbcr2/dJMcacyKn7S/5Xf3uGDcm3qyqsqApVfII0/img.png" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FDbcr2%2FdJMcacyKn7S%2F5Xf3uGDcm3qyqsqApVfII0%2Fimg.png" loading="lazy" width="471" height="202" data-origin-width="643" data-origin-height="202"/></span></figure>
+</p>
+<p data-ke-size="size16">- 수정 요청이 와도 PR을 새로 만들 필요는 없고, <b>수정하여 같은 브랜치에 push하면 열려있는 PR에 자동으로 반영</b>됨</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20">기능 개발 단계</h4>
+<p data-ke-size="size16">기능 하나를 개발할 때마다 아래 7단계를 반복한다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">1. 최신 main을 pull 해오기</p>
+<pre id="code_1796090445116" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>git checkout main //main 브랜치로 이동
+git pull origin main //깃허브의 최신 main을 pull 해옴</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">2. 기능 branch 만들기</p>
+<pre id="code_1796090498637" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>git checkout -b 브랜치명 //ex) git checkout -b feat/F-03-profile</code></pre>
+<p data-ke-size="size16">-b는 브랜치를 새로 만들면서 그 브랜치로 이동하는 것</p>
+<p data-ke-size="size16">기존 브랜치로 이동하고 싶으면 git checkout &lt;브랜치명&gt; 을 사용한다</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">3. 커밋</p>
+<pre id="code_1796090574132" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>git status //무엇이 바뀌었는지 확인
+git add . //바뀐 파일을 모두(.) 커밋 대상으로 올리기
+git commit -m "커밋 내용"</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">&lt;커밋할 때 쓰이는 용어들&gt;</p>
+<p data-ke-size="size16">Feat : 새로운 기능을 추가했을 때</p>
+<p data-ke-size="size16">Fix : 버그를 수정했을 때</p>
+<p data-ke-size="size16">Docs : 문서만 수정했을 때</p>
+<p data-ke-size="size16">Refactor : 기능은 같은데 코드를 정리했을 때</p>
+<p data-ke-size="size16">Chore : 빌드 설정 등 잡일성 변경 (gradle 의존성 추가와 같은...)</p>
+<p data-ke-size="size16">Test : 테스트 코드를 추가하거나 수정했을 때</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">4. 해당 브랜치를 깃허브에 올리기</p>
+<pre id="code_1796090855429" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>git push -u origin &lt;브랜치명&gt; //처음 한번만 -u와 브랜치 이름을 붙임
+git push //그 다음부터 이것만</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">5. 깃허브에서 PR 만들기</p>
+<p data-ke-size="size16">- 레포 페이지 위에 뜨는 Compare &amp; pull request 버튼 누르기</p>
+<p data-ke-size="size16">- base: main <b>&lt;-</b> compare: &lt;브랜치명&gt; 방향인지 확인하기</p>
+<p data-ke-size="size16">- 제목과 본문 쓰기</p>
+<p data-ke-size="size16">- Reviewers에서 팀원 지정하기</p>
+<p data-ke-size="size16">- Create pull request 누르기</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">6. 리뷰 받고 Merge하기</p>
+<p data-ke-size="size16">- 리뷰어가 수정을 요청하면 위에 말했듯이 같은 브랜치에서 고쳐서 커밋하고 git push를 하면 PR에 자동으로 추가됨</p>
+<p data-ke-size="size16">&nbsp; 즉, PR을 새로 만들 필요가 없다</p>
+<p data-ke-size="size16">- 승인되면 Merge pull request -&gt; Confirm merge</p>
+<p data-ke-size="size16">- 머지 후 Delete branch 버튼으로 깃허브 브랜치를 지운다 [원격 브랜치 삭제]</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">6. 정리하기</p>
+<pre id="code_1796097968278" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>git checkout main //다시 메인으로 들어감
+git pull origin main //방금 머지된 내용까지 받아오기
+git branch -d &lt;브랜치명&gt; //내 컴퓨터의 다 쓴 브랜치 삭제하기[로컬 브랜치 삭제]
+git checkout -b &lt;새로운 브랜치명&gt; //다음 기능 시작</code></pre>
+<p data-ke-size="size16">&nbsp;- 다 쓴 브랜치는 지워야지 브랜치가 쌓이지 않고, 실수로 옛날 브랜치에서 작업할 위험이 없어짐!</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20">좋은 PR 작성법에 대해</h4>
+<p data-ke-size="size16">좋은 PR = 리뷰어가 5분 안에 "무엇을, 왜, 어떻게 확인하면 되는지"를 알 수 있는 PR</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size18">제목</p>
+<p data-ke-size="size18">- 형식 : [기능 ID] 무엇을 했는지</p>
+<p data-ke-size="size16">ex) [F-03] 프로필 저장 API</p>
+<p data-ke-size="size16">동사로 끝내지 않고 간결하게 적어야 목록에서 읽기 쉽다!</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size18">본문 템플릿</p>
+<p data-ke-size="size16">본문 템플릿은 보통 직접 작성해서 적용하는 경우가 많아서 참고용으로 이것저것 서치해서 찾아보았다.</p>
+<pre id="code_1796098647219" class="bash" data-ke-language="bash" data-ke-type="codeblock"><code>##   개요
+- 작업 목적과 변경 사항을 한 줄로 요약해 주세요.
+
+##   관련 기능
+- F-00 (기능명세서 ID)
+- Closes #이슈번호 (이슈가 있을 때만)
+
+##  ️ 주요 변경 사항
+- [ ] 기능 추가 / 수정
+- [ ] 버그 수정
+- [ ] 리팩토링 / 테스트 코드 작성
+- [ ] 문서(docs/) 수정
+
+상세 구현 내용을 적어 주세요.
+
+##   확인 방법
+1. 실행 방법 (예: 서버 실행 후 /swagger-ui 접속)
+2. 호출할 API 또는 확인할 화면 (예: PUT /api/profile에 {"triggers":["WOOL"]} 전송)
+3. 기대 결과 (예: GET /api/profile에서 같은 값이 오는지 확인)
+
+##   스크린샷 / 실행 결과 (선택)
+- UI 변경이나 API 응답 예시를 첨부해 주세요.
+
+## ✅ PR 체크리스트
+- [ ] 로컬 환경에서 정상 동작 및 테스트를 완료했습니다.
+- [ ] 불필요한 로그, 주석, 미사용 코드를 제거했습니다.
+- [ ] 컨벤션 및 문서 업데이트가 필요한 부분을 확인했습니다.
+- [ ] .env, API 키 등 민감 정보가 포함되지 않았습니다.</code></pre>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">이슈는 PR과 또 다른 개념인가보다.. 뒤에 공부를 해보자.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20">코드 리뷰하는 법</h4>
+<p data-ke-size="size16">리뷰는 상대 코드를 평가하는 것이 아니라 main에 들어가기 전에 같이 한번 더 보는 것이라고 생각하면 됨.</p>
+<p data-ke-size="size16">PR의 Files changed 탭에서 할 수 있음</p>
+<p data-ke-size="size16">1. Files changed 탭 열기</p>
+<p data-ke-size="size16">2. 코멘트하고 싶은 줄 번호 옆의 + 버튼을 눌러 그 줄에 의견을 남김 (여러 줄은 드래그로 선택)</p>
+<p data-ke-size="size16">3. 다 보면 오른쪽 위의 Review changes 버튼을 누르고 아래 셋 중 하나를 골라 제출</p>
+<table style="border-collapse: collapse; width: 100%" border="1" data-ke-align="alignLeft">
+<tbody>
+<tr>
+<td style="width: 18.9147%">Comment</td>
+<td style="width: 35.5426%">의견만 남김</td>
+<td style="width: 45.5426%">질문이 있거나 가벼운 제안이 있을 때&nbsp;</td>
+</tr>
+<tr>
+<td style="width: 18.9147%">Approve</td>
+<td style="width: 35.5426%">승인 / Merge 해도 됨</td>
+<td style="width: 45.5426%">문제가 없을 때</td>
+</tr>
+<tr>
+<td style="width: 18.9147%">Request changes</td>
+<td style="width: 35.5426%">수정 요청 / 고친 뒤 다시 PR 확인해야함</td>
+<td style="width: 45.5426%">버그나 명세와 다른 부분이 있을 때</td>
+</tr>
+</tbody>
+</table>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">리뷰를 남길 때 매너사항이 있는데</p>
+<p data-ke-size="size16">- 코드에 대해서 말하기 (ex: 여기서 빈 배열이 오면 어떻게 되나요?)</p>
+<p data-ke-size="size16">- 이유를 같이 적기 (ex: 명세상 순서가 ~가 먼저라 순서를 바꾸면 좋을 듯)</p>
+<p data-ke-size="size16">- 사소한 의견은 앞에 <b>nit:</b> 을 붙여서 작성</p>
+<p data-ke-size="size16">- 받는 쪽은 코멘트마다 고쳤으면 수정완료 답글을 남기고 Resolve conversation을 누름</p>
+<p data-ke-size="size16">&nbsp;</p>
+<h4 data-ke-size="size20">머지 방식 3가지</h4>
+<table style="border-collapse: collapse; width: 100%; height: 122px" border="1" data-ke-align="alignLeft">
+<tbody>
+<tr style="height: 21px">
+<td style="width: 25%; height: 21px">&nbsp;</td>
+<td style="width: 25%; height: 21px">방식</td>
+<td style="width: 25%; height: 21px">장점</td>
+<td style="width: 25%; height: 21px">단점</td>
+</tr>
+<tr style="height: 42px">
+<td style="width: 25%; height: 42px">Create a merge commit</td>
+<td style="width: 25%; height: 42px">브랜치의 커밋이 전부 그대로 들어감 + 머지 커밋 생성</td>
+<td style="width: 25%; height: 42px">작업 과정이 모두 남는다</td>
+<td style="width: 25%; height: 42px">main이 복잡해진다</td>
+</tr>
+<tr style="height: 42px">
+<td style="width: 25%; height: 42px">Squash and merge</td>
+<td style="width: 25%; height: 42px">브랜치의 커밋 여러개를 하나로 뭉쳐서 넣음</td>
+<td style="width: 25%; height: 42px">PR 하나 = 커밋 하나, 기록이 깔끔</td>
+<td style="width: 25%; height: 42px">세세한 커밋 기록이 main에 남지 않는다</td>
+</tr>
+<tr style="height: 17px">
+<td style="width: 25%; height: 17px">Rebase and merge</td>
+<td style="width: 25%; height: 17px">브랜치의 커밋을 main 끝에 하나씩 이어붙인다</td>
+<td style="width: 25%; height: 17px">머지 커밋이 따로 없음</td>
+<td style="width: 25%; height: 17px">개념이 어렵고 실수하기 쉽다</td>
+</tr>
+</tbody>
+</table>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">나는 보통 Create a merge commit을 썼었는데, 바이브코딩은 작은 커밋이 많이 생기기 쉬워서 Squash and merge가 잘맞는다고 한다.</p>
+<p data-ke-size="size16">Create merge commit이 깃허브의 기본값이라 따로 설정하지 않으면 보통 이걸 사용한다고 한다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size16">추후 프로젝트를 진행하면서 실제로 PR 작성을 해보고 아래 회고를 기록해야겠다.</p>
+<p data-ke-size="size16">&nbsp;</p>
+    </article>
+    <footer class="article-foot">
+      <a class="btn" href="https://sebin0204.tistory.com/2" target="_blank" rel="noopener">티스토리에서 보기 ↗</a>
+      <a class="btn" href="../#posts">목록으로</a>
+    </footer>
+  </main>
+</body>
+</html>

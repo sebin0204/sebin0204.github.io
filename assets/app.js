@@ -111,7 +111,8 @@
 
     $("star-count").textContent = posts.length + "개의 별";
 
-    const open = (p) => window.open(p.url, "_blank", "noopener");
+    // 블로그 안 글 페이지가 있으면 그쪽으로, 없으면 원본 링크를 새 탭으로
+    const open = (p) => (p.page ? (location.href = p.page) : window.open(p.url, "_blank", "noopener"));
     const sky = window.Sky($("sky"), posts, cats, open);
     $("shoot").addEventListener("click", () => sky.meteor());
 
@@ -143,7 +144,9 @@
       }
       visible.forEach((p) => {
         list.append(el("li", null,
-          el("a", { class: "post", href: p.url, target: "_blank", rel: "noopener" },
+          el("a", p.page
+            ? { class: "post", href: p.page }
+            : { class: "post", href: p.url, target: "_blank", rel: "noopener" },
             el("div", { class: "meta" }, [p.category, fmtDate(p.date), p.source].filter(Boolean).join(" · ")),
             el("h3", { class: "title" }, p.title),
             p.summary ? el("p", { class: "summary" }, p.summary) : null)));
@@ -167,8 +170,20 @@
     renderPosts();
   }
 
-  Promise.all([load("data/profile.json"), load("data/posts.json")])
-    .then(([profile, posts]) => main(profile, posts))
+  // tistory.json(자동) + posts.json(직접 쓴 것)을 합쳐요.
+  // 같은 링크의 글이 둘 다 있으면 posts.json 에 적은 값(주제, 조회수 등)이 우선이에요.
+  function merge(auto, manual) {
+    const byUrl = new Map(auto.map((p) => [p.url, p]));
+    manual.forEach((p) => byUrl.set(p.url, { ...(byUrl.get(p.url) || {}), ...p }));
+    return [...byUrl.values()];
+  }
+
+  Promise.all([
+    load("data/profile.json"),
+    load("data/posts.json"),
+    load("data/tistory.json").catch(() => []),
+  ])
+    .then(([profile, posts, auto]) => main(profile, merge(auto, posts)))
     .catch((err) => {
       console.error(err);
       $("post-list").append(el("li", { class: "empty" },

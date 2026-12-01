@@ -10,13 +10,30 @@ index.html          페이지 뼈대
 assets/style.css    디자인 (색은 맨 위 :root 변수에서 바꾸기)
 assets/sky.js       밤하늘 캔버스 (별 · 별자리 · 별똥별)
 assets/app.js       프로필 · 목차 · 글 목록 · 타임라인 그리기
-data/profile.json   내 정보, 링크, 카테고리 순서, 경험 타임라인
-data/posts.json     글 목록 (외부 블로그 링크)
+assets/post.css     글 페이지(다크모드 본문) 디자인
+data/profile.json   내 정보, 링크, 카테고리 순서, 경험 타임라인, 티스토리 주소
+data/posts.json     직접 적는 글 / 자동 글의 주제·조회수 덮어쓰기
+data/tistory.json   (자동 생성) 티스토리 글 목록
+posts/*.html        (자동 생성) 블로그 안에서 읽는 글 페이지
+scripts/sync-tistory.mjs         티스토리 RSS → tistory.json + posts/*.html
+.github/workflows/sync-tistory.yml   위 스크립트를 30분마다 실행
 ```
 
-## 글 추가하기
+## 티스토리 글 자동 가져오기
+
+티스토리에 글을 쓰면 **30분 안에** GitHub Actions가 RSS를 읽어서
+`posts/<글번호>.html` 다크모드 페이지를 만들고 목록·밤하늘에 별을 띄워요. 할 일은 없어요.
+
+- 바로 반영하고 싶으면: GitHub 저장소 → Actions → **Sync Tistory** → Run workflow
+- 봇이 커밋을 올리니까, 로컬에서 고치기 전에 `git pull` 을 먼저 하세요.
+- 주제는 티스토리 카테고리 이름(첫 단계)을 그대로 써요. 이름을 바꿔 매핑하려면 `profile.json` 의 `categoryMap` 에
+  `{"티스토리카테고리": "개발"}` 처럼 적거나, 아래처럼 `posts.json` 에 그 글의 `url` 과 `category` 를 적으면 돼요.
+- 로컬에서 직접 돌리기: `node scripts/sync-tistory.mjs`
+
+## 글 직접 추가 / 덮어쓰기
 
 `data/posts.json` 배열에 한 줄 추가하면 목록과 밤하늘에 별이 하나 생깁니다.
+티스토리 글과 `url` 이 같으면, 여기 적은 값(주제·조회수·요약 등)이 우선이에요.
 
 ```json
 {
