@@ -2,7 +2,7 @@
   {
     "title": "GitHub 브랜치와 PR은 어떻게 쓰는걸까?",
     "category": "개발",
-    "tistoryCategory": "",
+    "tistoryCategory": "개발",
     "date": "2026-12-01",
     "url": "https://sebin0204.tistory.com/2",
     "summary": "프로젝트를 할 때마다 사용하는 GitHub. 그러나 브랜치와 PR과 관련한 지식이 부족하다고 늘 느꼈다.. 그러하여 공부를 시작 핵심 개념 한마디로 브랜치는 내 작업공간, PR은 내 작업을 main에 합쳐달라고 하는 요청 main 브랜치 : 팀 공용 원본 문서 / 항상 실행 가능한 완성…",
