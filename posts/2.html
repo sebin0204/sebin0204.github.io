@@ -207,6 +207,11 @@ git checkout -b &lt;새로운 브랜치명&gt; //다음 기능 시작</code></pr
 <p data-ke-size="size16">&nbsp;</p>
 <p data-ke-size="size16">추후 프로젝트를 진행하면서 실제로 PR 작성을 해보고 아래 회고를 기록해야겠다.</p>
 <p data-ke-size="size16">&nbsp;</p>
+<p data-ke-size="size18">(+) PR 리뷰 방법</p>
+<blockquote data-ke-style="style3">git status&nbsp; &nbsp; // 내 작업이 커밋되어있는지 확인<br /><br /># PR 브랜치 받아서 이동<br />git fetch origin&nbsp; &nbsp;//새 브랜치, 새 커밋 정보를 내려받기 (내 파일은 바뀌지 않음)<br />git checkout &lt;브랜치 이름&gt;<br /><br /># 리뷰 끝난 후<br />git pull<br />git branch -d &lt;브랜치 이름&gt;&nbsp; &nbsp; //로컬 PR 브랜치 삭제</blockquote>
+<blockquote data-ke-style="style1">
+<p data-ke-size="size16">git status &rarr; git fetch origin &rarr; git checkout 브랜치 &rarr; (실행 확인) &rarr; git checkout main &rarr; (머지 후) git pull &rarr; git branch -d 브랜치</p>
+</blockquote>
     </article>
     <footer class="article-foot">
       <a class="btn" href="https://sebin0204.tistory.com/2" target="_blank" rel="noopener">티스토리에서 보기 ↗</a>
