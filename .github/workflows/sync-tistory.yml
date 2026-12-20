@@ -34,6 +34,10 @@ jobs:
           node-version: 20
 
       - name: 티스토리 RSS 동기화
+        env:
+          # 레포 Settings → Secrets and variables → Actions → Variables 에
+          # RSS_URL = Cloudflare Worker 주소 를 넣으면 그걸 통해 가져와요.
+          RSS_URL: ${{ vars.RSS_URL }}
         run: node scripts/sync-tistory.mjs
 
       - name: 바뀐 게 있으면 커밋

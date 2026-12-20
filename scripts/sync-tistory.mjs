@@ -128,8 +128,23 @@ ${body}
 }
 
 // ---------- 실행 ----------
-const res = await fetch(BLOG + "/rss", { headers: { "User-Agent": "blog-rss-sync" } });
-if (!res.ok) throw new Error("RSS를 불러오지 못했어요: " + res.status);
+// GitHub Actions 서버에서 티스토리로 직접 연결이 안 돼서,
+// RSS_URL(Cloudflare Worker 중계 주소)이 있으면 그걸 먼저 써요.
+const RSS_URL = (process.env.RSS_URL || "").trim() || BLOG + "/rss";
+let res;
+try {
+  res = await fetch(RSS_URL, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; blog-rss-sync)" },
+    signal: AbortSignal.timeout(30000),
+  });
+} catch (e) {
+  console.log(`RSS 요청 실패(${RSS_URL}), 이번엔 건너뛰어요: ${e.cause?.code || e.message}`);
+  process.exit(0);
+}
+if (!res.ok) {
+  console.log(`RSS 응답 ${res.status}(${RSS_URL}), 이번엔 건너뛰어요.`);
+  process.exit(0);
+}
 const xml = await res.text();
 
 const jsonPath = path.join(ROOT, "data/tistory.json");
