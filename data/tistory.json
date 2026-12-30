@@ -8,5 +8,15 @@
     "summary": "프로젝트를 할 때마다 사용하는 GitHub. 그러나 브랜치와 PR과 관련한 지식이 부족하다고 늘 느꼈다.. 그러하여 공부를 시작 핵심 개념 한마디로 브랜치는 내 작업공간, PR은 내 작업을 main에 합쳐달라고 하는 요청 main 브랜치 : 팀 공용 원본 문서 / 항상 실행 가능한 완성…",
     "page": "posts/2.html",
     "source": "Tistory"
+  },
+  {
+    "title": "[Hult Prize] ISSWU 프로젝트 회고",
+    "category": "회고",
+    "tistoryCategory": "회고",
+    "date": "2026-12-01",
+    "url": "https://sebin0204.tistory.com/1",
+    "summary": "About Hult Prize - Hult Prize On Campus In SWU : Hult Prize란 세계 최대 규모의 대학생 소셜 창업 대회로, 사회문제를 비지니스로 해결하려는 대학생 팀이 UN SDGs와 연결된 아이디어로 도전하는 대회 Role - Team Lead(PM) /…",
+    "page": "posts/1.html",
+    "source": "Tistory"
   }
 ]
