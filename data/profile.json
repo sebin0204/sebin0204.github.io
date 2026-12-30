@@ -32,6 +32,7 @@
       "id": "projects",
       "nav": "프로젝트",
       "years": [
+        { "year": "2026.11 ~ 12", "items": ["EF HultPrize On Campus"] },
         { "year": "2026.11", "items": ["잭커톤(Jackaton) AI 활용 바이브톤"] },
         { "year": "2026.04 ~ 05", "items": ["GDG on Campus SWU · ImpactUp"] },
         { "year": "2026.01 ~ 02", "items": ["GDG on Campus · TripleS 대학 연합 프로젝트"] }
@@ -42,6 +43,7 @@
       "id": "awards",
       "nav": "수상·자격증",
       "years": [
+        { "year": "2026.12", "items": [{ "text": "EF HultPrize On Campus", "note": "장려상" }] },
         { "year": "2026.08", "items": [{ "text": "바롬종합설계프로젝트", "note": "우수프로젝트상" }] }
       ]
     },
